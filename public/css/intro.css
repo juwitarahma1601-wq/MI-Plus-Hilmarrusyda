@@ -1,0 +1,39 @@
+/* Layar loading (logo Mihada) + pop-up poster SPMB. Hanya lapisan tampilan, isi website tidak diubah. */
+
+/* ---------- Loading: html.is-loading dipasang di <head>, dilepas oleh public/js/intro.js ---------- */
+html.is-loading{overflow:hidden}
+html.is-loading::before{content:"";position:fixed;inset:0;z-index:9998;background:
+  url("../img/logo.png") center calc(50% - 6px)/min(200px,46vw) auto no-repeat,
+  radial-gradient(circle at 20% 15%,rgba(0,132,155,.10) 0 160px,transparent 161px),
+  radial-gradient(circle at 85% 85%,rgba(255,195,43,.20) 0 140px,transparent 141px),
+  var(--bg,#FDFBF6);
+  animation:ldPulse 1.6s ease-in-out infinite}
+/* cincin berputar di sekeliling logo */
+html.is-loading::after{content:"";position:fixed;left:50%;top:50%;z-index:9999;width:min(280px,64vw);height:min(280px,64vw);margin:calc(min(280px,64vw)/-2) 0 0 calc(min(280px,64vw)/-2);
+  border-radius:50%;border:4px solid rgba(0,132,155,.14);border-top-color:#FFC32B;border-right-color:#00849B;animation:ldSpin 1.1s linear infinite}
+html.is-loading.loader-out::before,html.is-loading.loader-out::after{opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s .55s}
+html.is-loading.loader-out{overflow:auto}
+/* tahan animasi masuk halaman sampai loading selesai */
+html.is-loading body *,html.is-loading body *::before,html.is-loading body *::after{animation-play-state:paused!important}
+@keyframes ldPulse{0%,100%{background-size:min(200px,46vw) auto,auto,auto,auto}50%{background-size:min(214px,50vw) auto,auto,auto,auto}}
+@keyframes ldSpin{to{transform:rotate(360deg)}}
+
+/* ---------- Pop-up poster SPMB ---------- */
+.promo{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:1rem;background:rgba(0,40,50,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.promo.open{opacity:1;visibility:visible;transition:opacity .35s ease}
+.promo-box{position:relative;max-width:min(96vw,1180px);transform:translateY(26px) scale(.92);opacity:0;
+  transition:transform .55s cubic-bezier(.34,1.4,.64,1) .05s,opacity .4s ease .05s}
+.promo.open .promo-box{transform:none;opacity:1}
+.promo-box a{display:block;border-radius:1.25rem;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#fff;line-height:0}
+.promo-box img{width:auto;max-width:100%;max-height:88vh;height:auto;margin:0 auto;display:block}
+.promo-close{position:absolute;top:-14px;right:-14px;z-index:2;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:var(--primary-2,#00697F);color:#fff;cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s}
+.promo-close:hover{background:var(--accent,#FFC32B);color:#222;transform:rotate(90deg) scale(1.08)}
+.promo-close svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+html.promo-lock{overflow:hidden}
+@media(max-width:640px){.promo{padding:.75rem}.promo-close{top:-10px;right:-6px;width:40px;height:40px}.promo-box img{max-height:80vh}}
+@media(prefers-reduced-motion:reduce){
+  html.is-loading::before,html.is-loading::after{animation:none}
+  .promo,.promo-box{transition:none!important}
+}

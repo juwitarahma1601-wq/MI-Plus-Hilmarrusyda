@@ -1,0 +1,17 @@
+/* Design tokens Mihada
+   Palet resmi (jangan menambah warna aksen lain):
+   teal utama #00849B · teal gelap #00697F · emas #FFC32B · krem #FDFBF6 · kartu putih · teks #222222
+   Warna turunan hanya berupa transparansi dari warna di atas. */
+:root{
+  --primary:#00849B; --primary-2:#00697F; --on-primary:#fff;
+  --accent:#FFC32B; --on-accent:#222222;
+  --bg:#FDFBF6; --card:#fff; --ink:#222222;
+  --muted:rgba(34,34,34,.74);
+  --soft:rgba(0,132,155,.07); --tint:rgba(0,132,155,.12); --line:rgba(0,132,155,.18);
+  --gold-soft:rgba(255,195,43,.2);
+  --dark:#00697F;
+  --r:1.25rem; --r-lg:2rem; --r-pill:999px;
+  --shadow:0 8px 28px rgba(0,105,127,.10); --shadow-lg:0 18px 44px rgba(0,105,127,.18);
+  --font-head:'Space Grotesk',sans-serif; --font-body:'Noto Sans',sans-serif;
+  --max:1280px; --pad:2rem; --header-h:72px;
+}
