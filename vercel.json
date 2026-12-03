@@ -3,7 +3,7 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'sha256-1Z+4MlhyJTgP7Yg0CHr8Bw4rP7Yc/x5m3Xf4awZE5TM=' 'sha256-hr53X43g/iXCUXu7xul7iMvpIVnKORk/UVwhZrfFaOk=' 'sha256-n7HS+PwDnKhsvRSkBpYJyVv0xt+0l/st0dHv5dNa4CA=' 'sha256-sHD1+OsstbTu8nXFYQOdIMSwFpquD0uH/rr2Ht208EE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" },
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
