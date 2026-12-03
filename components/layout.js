@@ -28,7 +28,18 @@
   <a class="wa-float" href="${wa()}" target="_blank" rel="noopener" aria-label="WhatsApp Mihada">${ic('chat')}<span>Tanya Mihada</span></a>`;
   document.querySelectorAll('[data-ic]').forEach(e=>{e.outerHTML=ic(e.dataset.ic);}); // ikon statis di halaman: <i data-ic="nama"></i>
   const nav=document.getElementById('nav'),mb=document.getElementById('menu-btn');
-  mb.addEventListener('click',()=>nav.classList.toggle('open'));
+  /* Menu HP/tablet (< 1200px): submenu tertutup dulu, ketuk judul menu untuk membuka/menutup */
+  const mobile=matchMedia('(max-width:1199px)'), drops=[...nav.querySelectorAll('.dropdown')];
+  const setSub=(d,o)=>{d.classList.toggle('open',o); const a=d.firstElementChild; mobile.matches?a.setAttribute('aria-expanded',o):a.removeAttribute('aria-expanded');};
+  const setMenu=o=>{nav.classList.toggle('open',o); mb.setAttribute('aria-expanded',o); document.body.classList.toggle('menu-open',o); if(!o) drops.forEach(d=>setSub(d,false));};
+  drops.forEach(d=>{setSub(d,false); d.firstElementChild.addEventListener('click',e=>{
+    if(!mobile.matches) return; e.preventDefault();
+    const o=!d.classList.contains('open'); drops.forEach(x=>setSub(x,x===d&&o));
+  });});
+  mb.setAttribute('aria-expanded','false');
+  mb.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+  document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!mb.contains(e.target)) setMenu(false);});
+  mobile.addEventListener('change',()=>{setMenu(false); drops.forEach(d=>setSub(d,false));});
   /* Ganti bahasa: simpan pilihan lalu muat ulang halaman pada posisi yang sama */
   document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
     const to=b.dataset.lang; if(to===Utils.lang) return;

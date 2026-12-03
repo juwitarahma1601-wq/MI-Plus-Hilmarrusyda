@@ -153,3 +153,26 @@ body[data-page="student-achievement"] .page-head{--ph:url("../img/slide-3.webp")
 body[data-page="student-showcase"] .page-head{--ph:url("../img/slide-6.webp");--pp:58%}
 body[data-page="kontak"] .page-head,body[data-page="faq"] .page-head{--ph:url("../img/banner-hubungi-kami.webp");--pp:40%}
 .page-head{background-image:linear-gradient(100deg,rgba(0,105,127,.92) 0%,rgba(0,105,127,.7) 45%,rgba(0,132,155,.28) 100%),var(--ph,linear-gradient(135deg,var(--primary-2),var(--primary)));background-size:cover;background-position:center var(--pp,30%)}
+
+/* ---------- Menu dropdown di HP/tablet ---------- */
+@media(max-width:1199px){
+  .nav.open{max-height:calc(100vh - var(--header-h) - 40px);max-height:calc(100dvh - var(--header-h) - 40px);overflow-y:auto;overscroll-behavior:contain}
+  .nav.open>*{flex-shrink:0}
+  .nav.open>a,.nav .dropdown>a{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem}
+  .nav .dropdown>a::after{display:inline-block;transition:transform .2s}
+  .nav .dropdown.open>a::after{transform:rotate(225deg)}
+  .nav .dropdown .dropdown-menu{display:none}
+  .nav .dropdown.open .dropdown-menu{display:grid}
+  body.menu-open .wa-float{display:none}
+}
+
+/* ---------- Slider Beranda di HP: foto utuh 16:9, teks di bawah foto, panah di tengah foto ---------- */
+@media(max-width:700px){
+  .hero{display:block;min-height:0}
+  .hero-slider{position:relative;inset:auto;width:100%;aspect-ratio:16/9}
+  .hero-img{animation:none}
+  .hero-copy{padding:1.25rem 1.25rem 1.5rem;background:none}
+  .hero-ui{inset:0 0 auto 0;height:auto;aspect-ratio:16/9;padding:0 .5rem;align-items:center}
+  .hero-btn{width:36px;height:36px}
+  .hero-dots{bottom:.6rem}
+}
