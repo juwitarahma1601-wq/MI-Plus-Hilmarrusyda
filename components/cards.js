@@ -31,7 +31,7 @@ window.Cards={
   },
   pilar(p,i){
     return `<article class="card pillar"><span class="no">0${i+1}</span><span class="ic-tile">${Utils.ic(p.ikon)}</span><br>
-      ${p.label?`<span class="badge badge-gold">${p.label}</span>`:''}<h3 style="margin-top:.5rem">${p.judul}</h3>${p.isi?`<p>${p.isi}</p>`:''}</article>`;
+      ${p.label?`<span class="badge badge-gold">${p.label}</span>`:''}<h3 style="margin-top:.5rem">${p.judul.replace(/\s*(\(.*\))$/,'<span class="kurung">$1</span>')}</h3>${p.isi?`<p>${p.isi}</p>`:''}</article>`;
   },
   cta(){
     return `<section class="section"><div class="container"><div class="cta"><div><h2>Wujudkan Generasi Qur'ani &amp; Berprestasi Bersama Mihada</h2>

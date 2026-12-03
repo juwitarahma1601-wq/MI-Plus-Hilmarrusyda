@@ -176,3 +176,17 @@ body[data-page="kontak"] .page-head,body[data-page="faq"] .page-head{--ph:url(".
   .hero-btn{width:36px;height:36px}
   .hero-dots{bottom:.6rem}
 }
+
+/* Berita: grid 2 x 2, 1 kolom di HP */
+.grid.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.grid.news-grid{grid-template-columns:minmax(0,1fr)}}
+/* Detail berita: foto & teks selebar halaman, rata kanan-kiri */
+.berita-detail h1{max-width:none!important}
+.berita-detail .article{max-width:none}
+.berita-detail .article p{text-align:justify;hyphens:auto;line-height:1.8}
+.berita-detail .news-hero{display:block;width:100%;max-width:none;aspect-ratio:16/9;object-fit:cover;object-position:center 60%;margin:1.5rem 0}
+.berita-detail .news-hero-utuh{aspect-ratio:auto;height:auto}
+/* Kartu kurikulum: kode dalam kurung di baris bawah, teks rata kanan-kiri */
+.pillar .kurung{display:block}
+.pillar p{text-align:justify;hyphens:auto}
+@media(max-width:600px){.kur-intro,.kur-item p{text-align:justify}}

@@ -11,10 +11,11 @@
     const agenda=()=>{const up=AGENDA.filter(a=>new Date(a.tanggal)>=today),src=up.length?up:AGENDA;
       return [...src].sort((a,b)=>new Date(a.tanggal)-new Date(b.tanggal)).slice(0,3).map(Cards.agenda).join('');};
     const tabs={
-      berita:{html:()=>[...BERITA].sort(by).slice(0,3).map(Cards.berita).join(''),link:'berita/index.html',label:'Lihat semua berita'},
+      berita:{html:()=>[...BERITA].sort(by).slice(0,4).map(Cards.berita).join(''),link:'berita/index.html',label:'Lihat semua berita'},
       agenda:{html:agenda,link:'agenda/index.html',label:'Lihat semua agenda'}
     };
     const show=k=>{
+      $('home-feed').classList.toggle('news-grid',k==='berita');
       $('home-feed').innerHTML=tabs[k].html();
       const a=$('home-feed-link'); a.href=tabs[k].link; a.textContent=tabs[k].label+' →';
       document.querySelectorAll('#home-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===k));
