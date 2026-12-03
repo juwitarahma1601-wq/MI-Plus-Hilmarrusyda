@@ -22,3 +22,9 @@ Migrasi ke Next.js: content/*.js -> tabel Supabase; components/ -> React compone
 - Madrasah > Kurikulum: pengantar + deskripsi lengkap enam kurikulum ada di `content/kurikulum-detail.js` (kartu Beranda tetap memakai `PILAR`).
 Animasi: public/css/animations.css + public/js/animations.js (otomatis disisipkan oleh build-berita lewat template).
 Loading logo + pop-up SPMB: public/css/intro.css, public/js/intro.js, poster public/img/spmb-poster.webp (pop-up hanya di Beranda).
+
+## SEO & GEO
+1. Isi `url` di `content/site.js` dengan domain website.
+2. Jalankan `node lib/build-seo.js` setiap kali konten berubah, lalu commit hasilnya.
+3. Halaman baru: tambahkan deskripsinya di `DESC` pada `lib/build-seo.js`.
+4. Setelah online: daftarkan domain di Google Search Console dan Bing Webmaster Tools, kirim `sitemap.xml`.
