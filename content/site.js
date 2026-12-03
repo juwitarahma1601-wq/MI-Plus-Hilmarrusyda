@@ -1,6 +1,8 @@
 /* Pengaturan situs (kelak dari tabel `pengaturan`).
    Item dengan `children` tampil sebagai menu dropdown. */
 window.SITE={
+  /* Alamat website setelah online, contoh: 'https://domain-anda.sch.id' (lalu jalankan: node lib/build-seo.js) */
+  url:'',
   nama:'MI Plus Hilmarrusyda', merek:'Mihada', tagline:"Qur'ani & Berprestasi",
   alamat:'Jl. Ronggo Wijoyo II, Dusun Ngrobyong RT 03 RW 01, Desa Purworejo, Kec. Geger, Kab. Madiun, Jawa Timur 63171',
   wa:'6285655660206',
